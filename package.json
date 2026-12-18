@@ -36,7 +36,8 @@
     "eslint-plugin-promise": "^4.2.1"
   },
   "bin": {
-    "js2bin": "js2bin.js"
+    "js2bin": "js2bin.js",
+    "bin2js": "bin2js.js"
   },
   "engines": {
     "node": ">=8"

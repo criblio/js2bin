@@ -66,10 +66,12 @@ function rmrf(dir, retries) {
 function runCommand(command, args = [], cwd = undefined, env = undefined, verbose = true) {
   return new Promise((resolve, reject) => {
     log(`running: ${command} ${args.join(' ')} ...`);
+    const needsShell = process.platform === 'win32' && /\.(bat|cmd)$/i.test(command);
     spawn(command, args, {
       cwd,
       env: env || { ...process.env },
-      stdio: verbose ? 'inherit' : 'ignore'
+      stdio: verbose ? 'inherit' : 'ignore',
+      shell: needsShell,
     })
       .once('error', reject)
       .once('close', (code) => {
